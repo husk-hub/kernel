@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNITED CAPS Shot List · Husk Design</title>
+<meta name="claude:search" content="A product photography shot list builder from Husk Design for UNITED CAPS. Pick a cap from a dropdown, tick camera angles, say whether it sits on a bottle or carton, set open or closed, technical features and colours, then add it to a running shot list with a live image count, send it to Husk or download it as a spreadsheet. Warm cream page with serif headings, in the same style as the Kernel brand positioning sliders. Also known as a shot list form or photoshoot brief.">
+<meta name="description" content="Pick a cap, tick the angles, add it to the list. A Husk Design shot list builder for UNITED CAPS product photography.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Husk Design">
+<meta property="og:title" content="What are we actually shooting?">
+<meta property="og:description" content="Pick a cap, tick the angles, add it to the list. A Husk Design shot list for UNITED CAPS product photography.">
+<meta name="theme-color" content="#F4ECDD">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#F4ECDD; --surface:#FBF7EF; --text:#23201B; --text-muted:#6E6656;
+    --accent:#F04F42; --accent-ink:#FFFFFF; --accent-2:#1B4332; --on-accent-2:#FFFFFF; --accent-3:#2EC4B6; --highlight:#C3D62D;
+    --border:#23201B26; --border-strong:#23201B4a; --track-bg:#23201B14;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1914; --surface:#262119; --text:#F4ECDE; --text-muted:#B7AC96;
+      --accent:#FF7364; --accent-ink:#211008; --accent-2:#57B98A; --on-accent-2:#10231A; --accent-3:#5BD9CC; --highlight:#D8EA66;
+      --border:#F4ECDE26; --border-strong:#F4ECDE4a; --track-bg:#F4ECDE1c;
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{ background:var(--bg); color:var(--text); font-family:'Archivo',ui-sans-serif,system-ui,sans-serif; margin:0;
+    padding-inline:max(20px, calc((100% - 1180px) / 2)); padding-block:56px 80px; line-height:1.5; }
+  h1,h2,h3{ font-family:'Fraunces',Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em; text-wrap:balance; margin:0; }
+  a{ color:inherit; }
+  ::selection{ background:var(--highlight); color:#23201B; }
+  .sr{ position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+  [hidden]{ display:none !important; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .page-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:52px; }
+  header.intro{ max-width:720px; flex:1 1 auto; min-width:0; }
+  header.intro .eyebrow{ font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+  header.intro h1{ font-size:clamp(1.9rem, 4vw, 2.7rem); line-height:1.12; margin-bottom:18px; }
+  header.intro p{ font-size:1.05rem; color:var(--text-muted); max-width:62ch; margin:0 0 10px; }
+  header.intro p strong{ color:var(--text); font-weight:600; }
+  header.intro p.intro-tip strong{ color:var(--accent); }
+  .page-logo{ height:24px; width:auto; flex:none; margin-top:6px; opacity:0.95; }
+  @media (max-width:640px){
+    .page-head{ flex-direction:column-reverse; gap:16px; }
+    .page-logo{ height:18px; margin-top:0; align-self:flex-end; }
+  }
+</style>
+<div class="page-head">
+  <header class="intro">
+    <p class="eyebrow">Husk Design &middot; Product Photography &middot; UNITED CAPS</p>
+    <h1>What are we actually shooting?</h1>
+    <p>Think of it as ordering from a menu. Pick a cap, tick the angles, tell us whether it sits on a pack, and add it to the list. <strong>One line is one finished image.</strong> The list and the count at the end are what the quote and the shoot get built on, so the more exact you are here, the fewer surprises later.</p>
+    <p class="intro-tip"><strong>Not a photographer?</strong> Every angle has a little drawing. If in doubt, start with the usual five and change what doesn't fit.</p>
+  </header>
+  <img src="logo.png" alt="Husk Design" class="page-logo">
+</div>
+
+<style>
+  .layout{ display:grid; grid-template-columns:1.55fr 1fr; gap:48px; align-items:start; }
+  @media (max-width:900px){
+    .layout{ grid-template-columns:1fr; }
+    .shotlist{ position:static !important; max-height:none !important; overflow:visible !important; }
+  }
+  .builder{ display:flex; flex-direction:column; gap:40px; min-width:0; }
+  .step-head{ display:flex; gap:12px; align-items:baseline; margin-bottom:14px; }
+  .step-num{ font-size:0.72rem; font-weight:700; letter-spacing:0.05em; color:var(--accent); flex:none; width:1.6em; }
+  .step-label{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.18rem; line-height:1.25; }
+  .step-sub{ font-size:0.84rem; color:var(--text-muted); margin-top:2px; }
+  .step-body{ padding-left:calc(1.6em * 0.72 + 12px); }
+  @media (max-width:640px){ .step-body{ padding-left:0; } }
+  .mini-label{ display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin:18px 0 8px; }
+  .hint{ font-size:0.8rem; color:var(--text-muted); margin:8px 0 0; }
+
+  select, input[type="text"], input[type="email"], input[type="date"], textarea{
+    width:100%; font:inherit; font-size:0.98rem; color:var(--text); background:var(--surface);
+    border:1px solid var(--border-strong); border-radius:3px; padding:10px 12px;
+  }
+  select{ appearance:none; -webkit-appearance:none; padding-right:38px; cursor:pointer;
+    background-image:linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position:calc(100% - 19px) 50%, calc(100% - 14px) 50%; background-size:5px 5px, 5px 5px; background-repeat:no-repeat;
+    font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.08rem; }
+  select:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="date"]:focus, textarea:focus{ outline:2px solid var(--accent-3); outline-offset:1px; }
+  textarea{ resize:vertical; min-height:84px; }
+  .invalid{ border-color:var(--accent) !important; box-shadow:0 0 0 1px var(--accent); }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ position:relative; cursor:pointer; }
+  .chip > span{ display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:500; padding:8px 14px;
+    border:1px solid var(--border-strong); border-radius:999px; background:transparent; color:var(--text); user-select:none; }
+  .chip:hover > span{ border-color:var(--accent-2); }
+  .chip input:checked + span{ background:var(--accent-2); border-color:var(--accent-2); color:var(--on-accent-2); }
+  .chip input:focus-visible + span{ outline:2px solid var(--accent-3); outline-offset:2px; }
+  .chip.urgent input:checked + span{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .chip small{ font-size:0.74rem; opacity:0.75; font-weight:400; }
+
+  .cap-row{ display:grid; grid-template-columns:1fr; gap:10px; }
+  .quick{ margin-top:18px; padding:14px 16px; border:1px dashed var(--border-strong); border-radius:4px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .quick p{ margin:0; font-size:0.84rem; color:var(--text-muted); flex:1 1 240px; }
+  .quick p strong{ color:var(--text); font-weight:600; }
+
+  .tiles{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  @media (max-width:1040px){ .tiles{ grid-template-columns:repeat(2, 1fr); } }
+  .tile{ position:relative; cursor:pointer; display:block; }
+  .tile-body{ display:block; height:100%; padding:12px 12px 13px; background:var(--surface); border:1px solid var(--border); border-radius:4px; }
+  .tile:hover .tile-body{ border-color:var(--accent-2); }
+  .tile svg{ display:block; width:64px; height:48px; margin-bottom:6px; color:var(--text-muted); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .tile-name{ display:block; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1rem; line-height:1.2; }
+  .tile-sub{ display:block; font-size:0.76rem; color:var(--text-muted); margin-top:3px; line-height:1.35; }
+  .tile input:checked + .tile-body{ border-color:var(--accent-2); box-shadow:inset 0 0 0 1px var(--accent-2); }
+  .tile input:checked + .tile-body svg{ color:var(--accent-2); }
+  .tile input:checked + .tile-body::after{ content:""; position:absolute; top:10px; right:10px; width:18px; height:18px; border-radius:50%;
+    background:var(--accent-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .tile input:focus-visible + .tile-body{ outline:2px solid var(--accent-3); outline-offset:2px; }
+  .tile.flash .tile-body{ animation:tileFlash 900ms ease-out; }
+  @keyframes tileFlash{ 0%{ background:var(--highlight); transform:scale(1.03); } 100%{ background:var(--surface); transform:scale(1); } }
+
+  .sub-panel{ margin-top:16px; padding:16px 16px 18px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-2); border-radius:4px; }
+  .sub-panel .mini-label:first-child{ margin-top:0; }
+
+  .angle{ display:grid; grid-template-columns:132px 1fr; gap:18px; align-items:center; }
+  @media (max-width:520px){ .angle{ grid-template-columns:1fr; } }
+  .angle svg{ width:132px; height:92px; display:block; fill:none; stroke:var(--text-muted); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .angle svg .lid{ stroke:var(--accent); }
+  .angle-read{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.5rem; line-height:1; margin-bottom:12px; }
+  .angle-read small{ font-family:'Archivo',sans-serif; font-size:0.78rem; font-weight:400; color:var(--text-muted); margin-left:8px; }
+  input[type="range"]{ -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:999px; background:var(--border-strong); margin:0; }
+  input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; width:20px; height:20px; border-radius:50%; cursor:pointer; box-shadow:0 1px 3px #00000030; background:var(--accent); border:3px solid var(--accent); }
+  input[type="range"]::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; cursor:pointer; box-shadow:0 1px 3px #00000030; background:var(--accent); border:3px solid var(--accent); }
+  input[type="range"]:focus-visible{ outline:2px solid var(--accent-3); outline-offset:3px; }
+  input[type="range"]:disabled{ opacity:0.4; }
+  .check{ display:flex; gap:8px; align-items:center; font-size:0.86rem; color:var(--text-muted); margin-top:14px; cursor:pointer; }
+  .check input{ width:16px; height:16px; accent-color:var(--accent-2); margin:0; }
+
+  .tagadd{ display:flex; gap:8px; margin-top:10px; max-width:460px; }
+  .tagadd input{ flex:1; min-width:0; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .tags:empty{ display:none; }
+  .tag{ display:inline-flex; align-items:center; gap:4px; font-size:0.9rem; font-weight:500; padding:8px 8px 8px 14px; border-radius:999px; background:var(--accent-2); color:var(--on-accent-2); }
+  .tag.post{ background:var(--accent); color:var(--accent-ink); }
+  .tag button{ font:inherit; font-size:1.05rem; line-height:1; width:22px; height:22px; border-radius:50%; border:0; background:transparent; color:inherit; cursor:pointer; opacity:0.8; }
+  .tag button:hover{ opacity:1; background:#00000022; }
+
+  .btn{ display:inline-flex; align-items:center; gap:8px; font:inherit; font-weight:600; font-size:0.92rem; padding:12px 20px; border-radius:3px; border:1px solid transparent; cursor:pointer; text-decoration:none; }
+  .btn-primary{ background:var(--accent-2); color:var(--on-accent-2); }
+  .btn-primary:hover{ filter:brightness(1.06); }
+  .btn-secondary{ background:transparent; border-color:var(--border-strong); color:var(--text); }
+  .btn-secondary:hover{ border-color:var(--accent-2); }
+  .btn-small{ padding:9px 14px; font-size:0.86rem; }
+  .btn:focus-visible{ outline:2px solid var(--accent-3); outline-offset:2px; }
+  .btn[disabled]{ opacity:0.45; cursor:not-allowed; }
+  .btn-primary.sent, .btn-primary.sent[disabled]{ background:var(--accent); color:var(--accent-ink); opacity:1; cursor:default; filter:none; }
+
+  .addbar{ padding-top:28px; border-top:1px solid var(--border); }
+  .addbar .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .edit-banner{ font-size:0.86rem; font-weight:600; color:var(--accent); margin:0 0 12px; }
+  .toast{ font-size:0.8rem; color:var(--accent-2); font-weight:600; margin:12px 0 0; min-height:1.2em; }
+  .toast.warn{ color:var(--accent); }
+</style>
+<div class="layout">
+  <div class="builder" id="builder">
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">01</span><div><div class="step-label">Which cap?</div><div class="step-sub">One cap at a time. You can come back to the same cap as often as you like.</div></div></div>
+      <div class="step-body">
+        <div class="cap-row">
+          <select id="cap" aria-label="Cap name"></select>
+          <input type="text" id="capOther" placeholder="Type the cap name or reference" aria-label="Cap name or reference" hidden>
+        </div>
+        <span class="mini-label">What have you sent us?</span>
+        <div class="chips" id="sampleChips"></div>
+        <div class="chips" style="margin-top:8px">
+          <label class="chip urgent"><input type="checkbox" id="urgent" class="sr"><span>This cap is urgent</span></label>
+        </div>
+        <div class="quick">
+          <p><strong>Short on time?</strong> Tick the usual five angles in one go: front, side, three-quarter, birdseye and underside. Then untick whatever doesn't fit.</p>
+          <button class="btn btn-secondary btn-small" id="presetBtn" type="button">Tick the usual five</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">02</span><div><div class="step-label">Camera angle</div><div class="step-sub">Tick as many as you need. Each angle is its own image.</div></div></div>
+      <div class="step-body"><div class="tiles" id="viewTiles"></div><p class="toast" id="viewHint" role="status" aria-live="polite" hidden></p></div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">03</span><div><div class="step-label">On or off the pack?</div><div class="step-sub">The cap on its own, or fitted to its packaging. Both gives you one image of each.</div></div></div>
+      <div class="step-body">
+        <div class="chips" id="presenceChips"></div>
+        <div class="sub-panel" id="packWorkPanel" hidden>
+          <span class="mini-label">Which pack?</span>
+          <div class="chips" id="packTypeChips"></div>
+          <span class="mini-label">Does the pack need work?</span>
+          <div class="chips" id="packWorkChips"></div>
+          <p class="hint">Leave these alone if the pack is fine exactly as it arrives.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">04</span><div><div class="step-label">Open or closed?</div><div class="step-sub">How the cap should be set up in front of the camera. Tick more than one and you get an image of each.</div></div></div>
+      <div class="step-body">
+        <div class="chips" id="stateChips"></div>
+        <div class="sub-panel" id="anglePanel" hidden>
+          <span class="mini-label">Opening angle</span>
+          <div class="angle">
+            <!-- hinge sits in the middle (70,54) so the lid has room to swing all the way over to the right -->
+            <svg viewBox="4 -8 132 92" aria-hidden="true">
+              <rect x="14" y="54" width="56" height="24" rx="3"/>
+              <path d="M24 60v12M33 60v12M42 60v12M51 60v12M60 60v12" opacity="0.5"/>
+              <rect class="lid" id="lidShape" x="14" y="45" width="56" height="9" rx="2" transform="rotate(90 70 54)"/>
+              <circle cx="70" cy="54" r="2.4" fill="currentColor" stroke="none" style="color:var(--text-muted)"/>
+            </svg>
+            <div>
+              <div class="angle-read"><span id="angleRead">90°</span><small id="angleWord">upright</small></div>
+              <input type="range" id="angle" min="10" max="200" step="5" value="90" aria-label="Opening angle in degrees">
+              <label class="check"><input type="checkbox" id="angleAuto"> Not sure. Husk can pick the clearest angle.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">05</span><div><div class="step-label">Anything technical that has to show?</div><div class="step-sub">Optional, though it's the first thing we need to know for a macro.</div></div></div>
+      <div class="step-body">
+        <div class="chips" id="featChips"></div>
+        <div class="tagadd"><input type="text" id="featOther" placeholder="Something else, e.g. the vent slots" aria-label="Another technical feature"></div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">06</span><div><div class="step-label">Colours</div><div class="step-sub">Each colour is a separate image. Red is ticked because it's the usual reference.</div></div></div>
+      <div class="step-body">
+        <span class="mini-label" style="margin-top:0">Shoot these (caps you've sent us)</span>
+        <div class="chips" id="colourChips"></div>
+        <div class="tags" id="sentTags"></div>
+        <div class="tagadd">
+          <input type="text" id="sentInput" placeholder="Another colour you've sent" aria-label="Another colour you've sent">
+          <button class="btn btn-secondary btn-small" id="sentAdd" type="button">Add</button>
+        </div>
+        <span class="mini-label">Change to these in post (no cap sent)</span>
+        <div class="tags" id="postTags"></div>
+        <div class="tagadd" style="margin-top:0">
+          <input type="text" id="postInput" placeholder="e.g. Blue, Pantone 2935 C" aria-label="Colour to create in post, with a Pantone or RAL reference">
+          <button class="btn btn-secondary btn-small" id="postAdd" type="button">Add</button>
+        </div>
+        <p class="hint">A colour change is retouching on top of an existing shot, so we count it separately. A Pantone or RAL reference saves a round of corrections.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">07</span><div><div class="step-label">Anything else for this shot?</div><div class="step-sub">Optional.</div></div></div>
+      <div class="step-body">
+        <textarea id="note" placeholder="A crop you have in mind, something that must be sharp, a reference image you'll email over, where the picture is going to be used."></textarea>
+      </div>
+    </section>
+
+    <div class="addbar">
+      <p class="edit-banner" id="editBanner" hidden></p>
+      <div class="row">
+        <button class="btn btn-primary" id="addBtn" type="button">Add to the shot list</button>
+        <button class="btn btn-secondary" id="cancelEdit" type="button" hidden>Cancel</button>
+      </div>
+      <p class="toast" id="addToast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+<style>
+  .shotlist{ position:sticky; top:32px; max-height:calc(100vh - 64px); overflow:auto; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent-2); border-radius:4px; padding:34px 28px 28px; }
+  .shotlist h2{ font-size:1.05rem; margin:0 0 6px; }
+  .shotlist-sub{ font-size:0.8rem; color:var(--text-muted); margin:0 0 22px; }
+  .count{ display:flex; align-items:baseline; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .count-num{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:3.4rem; line-height:0.95; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .count-label{ font-size:0.86rem; color:var(--text-muted); }
+  .count-label strong{ display:block; color:var(--text); font-size:1rem; font-weight:600; }
+  .empty{ font-size:0.88rem; color:var(--text-muted); margin:22px 0 0; }
+  .group{ margin-top:22px; }
+  .group-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .group-name{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.08rem; }
+  .group-count{ font-size:0.72rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); white-space:nowrap; }
+  .group-meta{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; font-size:0.76rem; color:var(--text-muted); margin-top:1px; }
+  .group-clear{ font:inherit; font-weight:600; color:var(--text-muted); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }
+  .group-clear:hover{ color:var(--accent); }
+  .group-clear:focus-visible{ outline:2px solid var(--accent-3); outline-offset:2px; }
+  .group-meta .urgent{ color:var(--accent); font-weight:700; }
+  .shots{ list-style:none; margin:10px 0 0; padding:0; }
+  .shot{ display:grid; grid-template-columns:2.1em 1fr auto; gap:0 8px; padding:11px 0; border-top:1px solid var(--border); }
+  .shot-trash{ align-self:start; display:grid; place-items:center; width:34px; height:34px; margin:-5px -7px 0 0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--text-muted); cursor:pointer; }
+  .shot-trash svg{ width:18px; height:18px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .shot-trash:hover{ color:var(--accent); background:var(--track-bg); }
+  .shot-trash:focus-visible{ outline:2px solid var(--accent-3); outline-offset:1px; }
+  .undo{ position:sticky; bottom:12px; z-index:1; display:flex; justify-content:space-between; gap:12px; font-size:0.84rem; color:var(--text); margin:18px 0 0; padding:11px 14px; background:var(--bg); border:1px solid var(--border-strong); border-radius:4px; box-shadow:0 4px 14px #00000018; }
+  .undo button{ font:inherit; font-weight:600; color:var(--accent-2); background:none; border:0; padding:0; flex:none; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .shot.is-editing{ background:var(--track-bg); margin-inline:-10px; padding-inline:10px; border-radius:3px; }
+  .shot-num{ font-size:0.72rem; font-weight:700; color:var(--text-muted); padding-top:3px; font-variant-numeric:tabular-nums; }
+  .shot-main{ font-size:0.92rem; font-weight:600; line-height:1.35; }
+  .shot-main .x{ display:inline-block; font-size:0.7rem; font-weight:700; padding:1px 7px; border-radius:999px; background:var(--accent); color:var(--accent-ink); margin-left:6px; vertical-align:1px; }
+  .shot-detail{ font-size:0.8rem; color:var(--text-muted); line-height:1.45; margin-top:2px; }
+  .shot-detail em{ font-style:normal; color:var(--accent); font-weight:600; }
+  .shot-acts{ display:flex; gap:14px; margin-top:6px; }
+  .shot-acts button{ font:inherit; font-size:0.76rem; font-weight:600; color:var(--accent-2); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .shot-acts button:hover{ color:var(--accent); }
+  .tally{ margin-top:24px; padding-top:18px; border-top:1px solid var(--border); }
+  .tally h3{ font-family:'Archivo',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  .tally-row{ display:flex; justify-content:space-between; gap:12px; font-size:0.84rem; padding:3px 0; }
+  .tally-row b{ font-variant-numeric:tabular-nums; }
+  .list-brand{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
+  .list-brand button{ font:inherit; font-size:0.76rem; color:var(--text-muted); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .list-brand img{ height:18px; width:auto; display:block; opacity:0.92; }
+</style>
+  <aside class="shotlist" id="shotlist" aria-label="Your shot list">
+    <h2>Your shot list</h2>
+    <p class="shotlist-sub">Updates as you go. This is what we'll quote from.</p>
+    <div class="count">
+      <span class="count-num" id="countNum">0</span>
+      <span class="count-label"><strong id="countWord">images</strong><span id="countCaps">nothing added yet</span></span>
+    </div>
+    <p class="empty" id="emptyNote">Pick a cap and an angle on the left and it lands here.</p>
+    <div id="groups"></div>
+    <div class="tally" id="tally" hidden>
+      <h3>For the quote</h3>
+      <div id="tallyRows"></div>
+    </div>
+    <div class="list-brand">
+      <button type="button" id="clearBtn" hidden>Start again</button>
+      <span></span>
+      <img src="logo.png" alt="Husk Design">
+    </div>
+    <p class="undo" id="undoBar" role="status" aria-live="polite" hidden><span id="undoText"></span><button type="button" id="undoBtn">Undo</button></p>
+  </aside>
+</div>
+
+<style>
+  .contact{ margin-top:56px; padding-top:36px; border-top:1px solid var(--border); }
+  .contact h2{ font-size:1.3rem; margin-bottom:8px; }
+  .contact > p{ color:var(--text-muted); max-width:60ch; margin:0 0 26px; }
+  .field-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:8px; }
+  @media (max-width:640px){ .field-grid{ grid-template-columns:1fr; } }
+  .contact label.fl{ display:block; font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:6px; }
+  .contact .mini-label{ margin-top:24px; }
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:28px; }
+  .action-note{ font-size:0.78rem; color:var(--text-muted); margin:14px 0 0; max-width:70ch; }
+  .manual-copy-box{ display:block; width:100%; min-height:240px; margin:16px 0 0; padding:14px 16px; font:0.82rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  footer.credit{ margin-top:60px; font-size:0.75rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:18px; }
+</style>
+<div class="contact">
+  <h2>Send it to Husk</h2>
+  <p>This goes straight to us and becomes the basis for the quote and the shoot plan. Nothing gets photographed until you've approved the quote.</p>
+
+  <div class="field-grid">
+    <div><label class="fl" for="contactName">Your name</label><input type="text" id="contactName" value="Nathanaël Duc" placeholder="e.g. George Bailey" autocomplete="name"></div>
+    <div><label class="fl" for="email">Email</label><input type="email" id="email" value="nathanael.duc@unitedcaps.com" placeholder="you@unitedcaps.com" autocomplete="email"></div>
+    <div><label class="fl" for="deadline">Images needed by</label><input type="date" id="deadline"></div>
+  </div>
+
+  <span class="mini-label">Where will the images be used?</span>
+  <div class="chips" id="usageChips"></div>
+
+  <span class="mini-label">Background</span>
+  <div class="chips" id="outputChips"></div>
+
+  <span class="mini-label"><label for="notes" style="all:unset">Anything the list didn't catch?</label></span>
+  <textarea id="notes" placeholder="Optional. Which caps matter most if time gets tight, formats or crops you always need, anything about the samples we should know before opening the box."></textarea>
+
+  <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <div class="actions">
+    <button class="btn btn-primary" id="submitBtn" type="button">Send shot list to Husk</button>
+    <button class="btn btn-secondary" id="xlsxBtn" type="button">Download as a spreadsheet</button>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <p class="action-note">We only use your details to reply to you about this shoot. No mailing lists, no passing them on.</p>
+</div>
+
+<footer class="credit">Husk Design &middot; huskdesign.com &middot; a five-minute way to agree what gets photographed before anyone unpacks a light.</footer>
+
+<script>
+  // ---------------------------------------------------------------- data
+  // Cap names come from the UNITED CAPS reference list for the Dec 2026 / Jan 2027 shoot.
+  // To add a cap, add a line here. "pack" is what it normally sits on (pre-selects "Which pack?" in step 03).
+  const CAPS = [
+    { name: 'LiteShell',       sub: 'ex PROTECSCOOP NG', sample: 'pilot',      pack: 'can' },
+    { name: '26/22 S-SPRING',  sub: '',                  sample: 'production', pack: 'bottle' },
+    { name: 'CTS',             sub: '',                  sample: 'production', pack: null },
+    { name: 'GABLE TOP',       sub: '',                  sample: 'production', pack: 'carton' },
+    { name: '27 H-PAK',        sub: '',                  sample: 'pilot',      pack: 'carton' },
+    { name: '38-3 SH-SAFE',    sub: '',                  sample: 'pilot',      pack: 'carton' },
+  ];
+  const SAMPLES = [
+    { id: 'production', label: 'Production caps', short: 'Production caps' },
+    { id: 'pilot',      label: 'Pilot samples',   short: 'Pilot samples' },
+    { id: 'print',      label: '3D prints',       short: '3D prints' },
+  ];
+  const VIEWS = [
+    { id: 'front',  label: 'Front elevation', sub: 'Straight on, at cap height',
+      svg: '<rect x="17" y="10" width="30" height="21" rx="3"/><path d="M23 15v11M29 15v11M35 15v11M41 15v11"/><rect x="17" y="34" width="30" height="5" rx="1.5"/>' },
+    { id: 'side',   label: 'Side elevation', sub: 'In profile, turned 90°',
+      svg: '<rect x="17" y="10" width="30" height="21" rx="3"/><rect x="17" y="34" width="30" height="5" rx="1.5"/><path d="M47 25.5h1.5a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H47M43 31v3M17 15h-4"/>' },
+    { id: 'threeq', label: 'Three-quarter', sub: 'Turned 45°, just above. The classic hero',
+      svg: '<ellipse cx="32" cy="14" rx="15" ry="5"/><path d="M17 14v17c0 2.8 6.7 5 15 5s15-2.2 15-5V14"/><path d="M23 21.5v12.5M32 23v13M41 21.5v12.5"/>' },
+    { id: 'high',   label: 'Raised angle', sub: 'Looking down at about 45°',
+      svg: '<ellipse cx="32" cy="19" rx="17" ry="9.5"/><path d="M15 19v8c0 5.2 7.6 9.5 17 9.5S49 32.2 49 27v-8"/><ellipse cx="32" cy="19" rx="9" ry="4.6" opacity="0.55"/>' },
+    { id: 'top',    label: 'Birdseye', sub: 'Directly overhead, the top of the cap',
+      svg: '<circle cx="32" cy="24" r="14"/><circle cx="32" cy="24" r="8"/><circle cx="32" cy="24" r="17.5" stroke-dasharray="1.6 4.5"/>' },
+    { id: 'under',  label: 'Underside', sub: 'From below, looking inside the cap',
+      svg: '<circle cx="32" cy="24" r="16"/><circle cx="32" cy="24" r="11.5" stroke-dasharray="7 3.5"/><circle cx="32" cy="24" r="5"/>' },
+    { id: 'macro',  label: 'Macro close-up', sub: 'In tight on one feature',
+      svg: '<circle cx="27" cy="21" r="12.5"/><path d="M36.5 30.5l10 10"/><path d="M21.5 14.5v13M27 12.5v17M32.5 14.5v13"/>' },
+    { id: 'group',  label: 'Group shot', sub: 'Several caps or colours in one frame',
+      svg: '<rect x="8" y="22" width="15" height="15" rx="2"/><rect x="25" y="14" width="15" height="23" rx="2"/><rect x="42" y="25" width="14" height="12" rx="2"/><path d="M5 40h54"/>' },
+  ];
+  const PACKS = [
+    { id: 'cap',    label: 'Cap on its own', short: 'cap only' },
+    { id: 'bottle', label: 'On a bottle',    short: 'on a bottle' },
+    { id: 'carton', label: 'On a carton',    short: 'on a carton' },
+    { id: 'can',    label: 'On a can or tub', short: 'on a can or tub' },
+  ];
+  const PRESENCE = [
+    { id: 'off',  label: 'Cap on its own' },
+    { id: 'on',   label: 'On the pack' },
+    { id: 'both', label: 'Both', hint: 'one on, one off' },
+  ];
+  const PACKTYPES = [
+    { id: 'bottle', label: 'Bottle' },
+    { id: 'carton', label: 'Carton' },
+    { id: 'can',    label: 'Can or tub' },
+  ];
+  const PACKWORK = [
+    { id: 'tidy',    label: 'Tidy it up in post', short: 'tidy the pack in post' },
+    { id: 'brand',   label: 'Add UNITED CAPS branding', short: 'add UNITED CAPS branding' },
+    { id: 'unbrand', label: "Remove another brand's name", short: "remove another brand's name" },
+    { id: 'build',   label: 'No pack sent, build it in post', short: 'no pack sent, build it in post' },
+  ];
+  const STATES = [
+    { id: 'closed', label: 'Closed' },
+    { id: 'open',   label: 'Open' },
+    { id: 'tamper', label: 'Tamper evidence shown', hint: 'band broken or ring-pull lifted' },
+    { id: 'parts',  label: 'Parts separated', hint: 'the construction, laid out' },
+  ];
+  const FEATS = ['Hinge', 'Tether', 'Tamper-evident band', 'Ring-pull', 'Teeth or cutter', 'Thread', 'Seal or liner', 'Spout', 'Scoop', 'Embossed logo'];
+  const COLOURS = ['Red', 'White', 'Blue', 'Green', 'Yellow', 'Orange', 'Black', 'Natural'];
+  const USAGE = ['Brochures and one-pagers', 'Website', 'Social media', 'Internal comms', 'Trade shows and large format', 'Press'];
+  const OUTPUT = [
+    { id: 'white',       label: 'White background', hint: 'JPEG',  long: 'White background (JPEG)' },
+    { id: 'transparent', label: 'Transparent background', hint: 'PNG', long: 'Transparent background (PNG)' },
+    { id: 'both',        label: 'Both', hint: 'JPEG and PNG', long: 'Both: white background (JPEG) and transparent background (PNG)' },
+  ];
+
+  // ---------------------------------------------------------------- state
+  let shots = [];        // one entry per view; an entry is one image per colour
+  let capMeta = {};      // cap name -> { sample, urgent }
+  let extraSent = [];    // colours sent that aren't in COLOURS
+  let postCols = [];     // colours to create in post
+  let editing = null;    // id of the shot being edited
+  let nextId = 1;
+  // Who the form is filled in for by default. Anyone else can simply type over it.
+  const DEFAULT_CONTACT = { name: 'Nathanaël Duc', email: 'nathanael.duc@unitedcaps.com' };
+  const STORE_KEY = 'husk-uc-shotlist-v1';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = (list, id) => list.find((x) => x.id === id);
+  const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+  const setChecked = (name, values) => document.querySelectorAll(`input[name="${name}"]`).forEach((i) => { i.checked = values.includes(i.value); });
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  // ---------------------------------------------------------------- build the controls
+  function chipGroup(host, name, type, items){
+    host.innerHTML = items.map((it) => {
+      const id = it.id || it, label = it.label || it;
+      return `<label class="chip"><input type="${type}" name="${name}" value="${esc(id)}" class="sr"><span>${esc(label)}${it.hint ? ` <small>${esc(it.hint)}</small>` : ''}</span></label>`;
+    }).join('');
+  }
+  $('cap').innerHTML = '<option value="">Choose a cap…</option>' +
+    CAPS.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}${c.sub ? ` (${esc(c.sub)})` : ''}</option>`).join('') +
+    '<option value="__other">Another cap (type the name)</option>';
+  chipGroup($('sampleChips'), 'sample', 'radio', SAMPLES);
+  $('viewTiles').innerHTML = VIEWS.map((v) => `
+    <label class="tile"><input type="checkbox" name="view" value="${v.id}" class="sr">
+      <span class="tile-body"><svg viewBox="0 0 64 48" aria-hidden="true">${v.svg}</svg>
+      <span class="tile-name">${v.label}</span><span class="tile-sub">${v.sub}</span></span></label>`).join('');
+  chipGroup($('presenceChips'), 'presence', 'radio', PRESENCE);
+  chipGroup($('packTypeChips'), 'packType', 'radio', PACKTYPES);
+  chipGroup($('packWorkChips'), 'packWork', 'checkbox', PACKWORK);
+  chipGroup($('stateChips'), 'state', 'checkbox', STATES);
+  chipGroup($('featChips'), 'feat', 'checkbox', FEATS);
+  $('featChips').insertAdjacentHTML('afterbegin', '<label class="chip"><input type="checkbox" id="featNone" class="sr"><span>No, just a nice shot of the cap</span></label>');
+  chipGroup($('colourChips'), 'colour', 'checkbox', COLOURS);
+  chipGroup($('usageChips'), 'usage', 'checkbox', USAGE);
+  $('usageChips').insertAdjacentHTML('afterbegin', '<label class="chip"><input type="checkbox" id="usageAll" class="sr" checked><span>All of these</span></label>');
+  chipGroup($('outputChips'), 'output', 'radio', OUTPUT);
+  setChecked('output', ['both']);
+
+  // ---------------------------------------------------------------- the builder
+  function capName(){
+    const v = $('cap').value;
+    return v === '__other' ? $('capOther').value.trim() : v;
+  }
+  function capDefaults(name){
+    const c = CAPS.find((x) => x.name === name);
+    return capMeta[name] || { sample: c ? c.sample : 'production', urgent: false };
+  }
+  function loadMeta(){
+    const m = capDefaults(capName());
+    setChecked('sample', [m.sample]);
+    $('urgent').checked = !!m.urgent;
+  }
+  function syncMeta(){
+    const n = capName();
+    if (!n) return;
+    capMeta[n] = { sample: checked('sample')[0] || 'production', urgent: $('urgent').checked };
+  }
+
+  function angleWord(a){
+    if (a <= 30) return 'just cracked open';
+    if (a <= 75) return 'part open';
+    if (a <= 105) return 'upright';
+    if (a <= 150) return 'tilted back';
+    if (a <= 185) return 'flat open';
+    return 'folded right back';
+  }
+  function renderAngle(){
+    const a = Number($('angle').value), auto = $('angleAuto').checked;
+    $('angle').disabled = auto;
+    $('lidShape').setAttribute('transform', `rotate(${auto ? 110 : a} 70 54)`);
+    $('angleRead').textContent = auto ? 'Husk picks' : a + '°';
+    $('angleWord').textContent = auto ? '' : angleWord(a);
+  }
+
+  function renderTags(){
+    const tag = (text, kind, i) => `<span class="tag ${kind}">${esc(text)}<button type="button" data-kind="${kind}" data-i="${i}" aria-label="Remove ${esc(text)}">&times;</button></span>`;
+    $('sentTags').innerHTML = extraSent.map((t, i) => tag(t, 'sent', i)).join('');
+    $('postTags').innerHTML = postCols.map((t, i) => tag(t, 'post', i)).join('');
+  }
+  function addTag(inputId, list){
+    const el = $(inputId), v = el.value.trim();
+    if (!v) { el.focus(); return; }
+    if (!list.some((x) => x.toLowerCase() === v.toLowerCase())) list.push(v);
+    el.value = '';
+    renderTags(); renderBuilder(); save();
+  }
+
+  function readDraft(){
+    const presence = checked('presence')[0] || 'off';
+    const packType = checked('packType')[0] || '';
+    const states = checked('state');
+    const feats = checked('feat');
+    const other = $('featOther').value.trim();
+    return {
+      capSel: $('cap').value, capOther: $('capOther').value,
+      views: checked('view'),
+      presence, packType, packWork: presence === 'off' ? [] : checked('packWork'),
+      states, angle: Number($('angle').value), angleAuto: $('angleAuto').checked,
+      feats, featOther: other, featNone: $('featNone').checked,
+      sent: [...checked('colour'), ...extraSent], post: [...postCols],
+      note: $('note').value.trim(),
+    };
+  }
+  function draftImages(d){
+    const perView = (v) => v === 'group' ? 1 : d.sent.length + d.post.length;
+    return d.views.reduce((n, v) => n + perView(v), 0) * d.states.length * (d.presence === 'both' ? 2 : 1);
+  }
+  function renderBuilder(){
+    const d = readDraft();
+    $('capOther').hidden = d.capSel !== '__other';
+    $('packWorkPanel').hidden = d.presence === 'off';
+    $('anglePanel').hidden = !d.states.includes('open');
+    renderAngle();
+    const n = draftImages(d);
+    const btn = $('addBtn');
+    if (editing !== null) btn.textContent = n > 1 ? `Save changes (${n} images)` : 'Save changes';
+    else btn.textContent = n > 0 ? `Add ${plural(n, 'image', 'images')} to the shot list` : 'Add to the shot list';
+  }
+
+  function draftToShots(d, cap){
+    // Every state ticked in step 04 becomes its own line per angle, so each line stays one setup.
+    // Same for the pack: "Both" is one line off the pack and one line on it.
+    const states = STATES.map((x) => x.id).filter((id) => d.states.includes(id));
+    const packs = d.presence === 'off' ? ['cap'] : d.presence === 'on' ? [d.packType] : ['cap', d.packType];
+    return d.views.flatMap((view) => packs.flatMap((pack) => states.map((state) => ({
+      id: nextId++, cap, view, pack, packWork: pack === 'cap' ? [] : [...d.packWork],
+      state, angle: state === 'open' ? (d.angleAuto ? null : d.angle) : undefined,
+      feats: [...d.feats, ...(d.featOther ? [d.featOther] : [])], nofeat: d.featNone,
+      sent: [...d.sent], post: [...d.post], note: d.note,
+    }))));
+  }
+
+  function addToast(msg, warn){
+    const t = $('addToast');
+    t.textContent = msg; t.classList.toggle('warn', !!warn);
+    setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 5000);
+  }
+
+  function needCap(){
+    const cap = capName();
+    if (cap) return cap;
+    const el = $('cap').value === '__other' ? $('capOther') : $('cap');
+    el.classList.add('invalid'); el.focus();
+    addToast($('cap').value === '__other' ? 'Type the cap name first.' : 'Choose a cap first.', true);
+    return null;
+  }
+
+  function addFromBuilder(){
+    const cap = needCap();
+    if (!cap) return;
+    const d = readDraft();
+    if (!d.views.length){ addToast('Tick at least one camera angle.', true); $('viewTiles').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (d.presence !== 'off' && !d.packType){ addToast('Which pack does it sit on? Pick one in step 03.', true); $('packWorkPanel').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (!d.states.length){ addToast('Open or closed? Tick at least one option in step 04.', true); $('stateChips').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (!d.sent.length && !d.post.length){ addToast('Pick at least one colour.', true); return; }
+    if (d.views.includes('macro') && !d.feats.length && !d.featOther && !d.featNone && !d.note){
+      addToast('Which feature is the macro closing in on? Pick one in step 05, or describe it in step 07.', true); return;
+    }
+    syncMeta();
+    const fresh = draftToShots(d, cap);
+    const added = fresh.reduce((n, s) => n + lineImages(s), 0);
+    if (editing !== null){
+      const i = shots.findIndex((s) => s.id === editing);
+      if (i >= 0) shots.splice(i, 1, ...fresh); else shots.push(...fresh);
+      stopEditing();
+      addToast('Saved.');
+    } else {
+      shots.push(...fresh);
+      addToast(`Added. That's ${plural(totals().total, 'image', 'images')} on the list. Same cap, next angle?`);
+    }
+    // keep the cap, pack, state and colours; clear what changes shot to shot
+    $('viewHint').hidden = true;
+    setChecked('view', []); setChecked('feat', []); $('featNone').checked = false; $('featOther').value = ''; $('note').value = '';
+    renderBuilder(); renderList(); save();
+    return added;
+  }
+
+  // The usual five: ticks the angles in step 02 so they can be seen and changed before anything is added.
+  const USUAL_FIVE = ['front', 'side', 'threeq', 'top', 'under'];
+  function tickUsualFive(){
+    setChecked('view', USUAL_FIVE);
+    document.querySelectorAll('#viewTiles .tile').forEach((t) => {
+      t.classList.remove('flash');
+      if (USUAL_FIVE.includes(t.querySelector('input').value)){ void t.offsetWidth; t.classList.add('flash'); }
+    });
+    const hint = $('viewHint');
+    hint.textContent = 'The usual five are ticked. Untick any you don\u2019t need, then carry on down the page.';
+    hint.hidden = false;
+    renderBuilder(); save();
+    const r = $('viewTiles').getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) $('viewTiles').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function startEditing(id){
+    const s = shots.find((x) => x.id === id);
+    if (!s) return;
+    editing = id;
+    const known = CAPS.some((c) => c.name === s.cap);
+    $('cap').value = known ? s.cap : '__other';
+    $('capOther').value = known ? '' : s.cap;
+    loadMeta();
+    setChecked('view', [s.view]);
+    setChecked('presence', [s.pack === 'cap' ? 'off' : 'on']); setChecked('packType', s.pack === 'cap' ? [] : [s.pack]);
+    setChecked('packWork', s.packWork);
+    setChecked('state', [s.state]);
+    $('angleAuto').checked = s.state === 'open' && s.angle === null;
+    if (typeof s.angle === 'number') $('angle').value = s.angle;
+    setChecked('feat', s.feats.filter((f) => FEATS.includes(f)));
+    $('featOther').value = s.feats.filter((f) => !FEATS.includes(f)).join(', ');
+    $('featNone').checked = !!s.nofeat && !s.feats.length;
+    setChecked('colour', s.sent.filter((c) => COLOURS.includes(c)));
+    extraSent = s.sent.filter((c) => !COLOURS.includes(c));
+    postCols = [...s.post];
+    $('note').value = s.note || '';
+    const pos = grouped().flatMap((g) => g.shots).findIndex((x) => x.id === id) + 1;
+    $('editBanner').textContent = `Editing shot ${String(pos).padStart(2, '0')} (${s.cap}). Change what you need, then save.`;
+    $('editBanner').hidden = false; $('cancelEdit').hidden = false;
+    renderTags(); renderBuilder(); renderList();
+    $('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function stopEditing(){
+    editing = null;
+    $('editBanner').hidden = true; $('cancelEdit').hidden = true;
+  }
+
+  // ---------------------------------------------------------------- the list
+  function lineImages(s){ return s.view === 'group' ? 1 : Math.max(1, s.sent.length + s.post.length); }
+  function linePost(s){ return s.view === 'group' ? (s.post.length ? 1 : 0) : s.post.length; }
+  function stateText(s){
+    if (s.state === 'open') return s.angle === null ? 'open, angle left to Husk' : `open at ${s.angle}°`;
+    return { closed: 'closed', tamper: 'tamper evidence shown', parts: 'parts separated' }[s.state];
+  }
+  function mainText(s){ return `${byId(VIEWS, s.view).label} · ${byId(PACKS, s.pack).short} · ${stateText(s)}`; }
+  function grouped(){
+    const order = [];
+    shots.forEach((s) => { if (!order.includes(s.cap)) order.push(s.cap); });
+    return order.map((cap) => ({ cap, shots: shots.filter((s) => s.cap === cap) }));
+  }
+  function totals(){
+    const t = { total: 0, post: 0, onPack: 0, packWork: 0, macro: 0, caps: 0 };
+    shots.forEach((s) => {
+      const n = lineImages(s);
+      t.total += n; t.post += linePost(s);
+      if (s.pack !== 'cap') t.onPack += n;
+      if (s.packWork.length) t.packWork += n;
+      if (s.view === 'macro') t.macro += n;
+    });
+    t.caps = grouped().length;
+    return t;
+  }
+  function metaText(cap){
+    const m = capDefaults(cap);
+    return { sample: byId(SAMPLES, m.sample).short, urgent: !!m.urgent };
+  }
+
+  const TRASH = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.9c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9v1.6M5 5.5l.7 10.1c.1.8.7 1.4 1.5 1.4h5.6c.8 0 1.4-.6 1.5-1.4L15 5.5M8.3 9v5M11.7 9v5"/></svg>';
+  function renderList(){
+    const t = totals();
+    $('countNum').textContent = t.total;
+    $('countWord').textContent = t.total === 1 ? 'image' : 'images';
+    $('countCaps').textContent = t.total ? `across ${plural(t.caps, 'cap', 'caps')}` : 'nothing added yet';
+    $('emptyNote').hidden = t.total > 0;
+    $('clearBtn').hidden = t.total === 0;
+    $('tally').hidden = t.total === 0;
+    if (t.total > 0) loadXLSX().catch(() => {});
+
+    let num = 0;
+    $('groups').innerHTML = grouped().map((g, gi) => {
+      const m = metaText(g.cap);
+      const count = g.shots.reduce((n, s) => n + lineImages(s), 0);
+      const rows = g.shots.map((s) => {
+        num++;
+        const n = lineImages(s);
+        const bits = [];
+        const cols = s.sent.map(esc).concat(s.post.map((c) => `<em>${esc(c)} (colour change in post)</em>`));
+        bits.push((s.view === 'group' ? 'In the frame: ' : '') + cols.join(', '));
+        if (s.packWork.length) bits.push('Pack: ' + s.packWork.map((w) => esc(byId(PACKWORK, w).short)).join(', '));
+        if (s.feats.length) bits.push('Must show: ' + s.feats.map(esc).join(', '));
+        else if (s.nofeat) bits.push('Nothing technical, just a nice shot');
+        if (s.note) bits.push('Note: ' + esc(s.note));
+        return `<li class="shot${editing === s.id ? ' is-editing' : ''}">
+          <span class="shot-num">${String(num).padStart(2, '0')}</span>
+          <div>
+            <div class="shot-main">${esc(mainText(s))}${n > 1 ? `<span class="x">&times;${n}</span>` : ''}</div>
+            <div class="shot-detail">${bits.join('<br>')}</div>
+            <div class="shot-acts">
+              <button type="button" data-act="edit" data-id="${s.id}">Edit</button>
+              <button type="button" data-act="dup" data-id="${s.id}">Duplicate</button>
+            </div>
+          </div>
+          <button type="button" class="shot-trash" data-act="rm" data-id="${s.id}" title="Remove this shot" aria-label="Remove shot ${String(num).padStart(2, '0')}, ${esc(mainText(s))}">${TRASH}</button></li>`;
+      }).join('');
+      return `<div class="group">
+        <div class="group-head"><span class="group-name">${esc(g.cap)}</span><span class="group-count">${plural(count, 'image', 'images')}</span></div>
+        <div class="group-meta"><span>${esc(m.sample)}${m.urgent ? ' · <span class="urgent">Urgent</span>' : ''}</span><button type="button" class="group-clear" data-act="clearcap" data-g="${gi}" aria-label="Clear all shots for ${esc(g.cap)}">Clear this cap</button></div>
+        <ul class="shots">${rows}</ul></div>`;
+    }).join('');
+
+    const row = (label, n) => `<div class="tally-row"><span>${label}</span><b>${n}</b></div>`;
+    $('tallyRows').innerHTML =
+      row('Shot in camera', t.total - t.post) +
+      row('Colour changes in post', t.post) +
+      row('On a pack', t.onPack) +
+      row('of which the pack needs work', t.packWork) +
+      row('Macro close-ups', t.macro);
+  }
+
+  // ---------------------------------------------------------------- the write-up
+  function briefFields(){
+    return {
+      name: $('contactName').value.trim(), email: $('email').value.trim(), deadline: $('deadline').value,
+      usageAll: $('usageAll').checked, usage: $('usageAll').checked ? [...USAGE] : checked('usage'),
+      output: checked('output')[0] || '', notes: $('notes').value.trim(),
+    };
+  }
+  function niceDate(iso){
+    const d = new Date(iso + 'T12:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function buildSummary(){
+    const b = briefFields(), t = totals(), L = [];
+    L.push('UNITED CAPS PRODUCT PHOTOSHOOT: SHOT LIST, via Husk Design');
+    L.push(`From: ${b.name || '(no name given)'} (${b.email || 'no email given'})`);
+    if (b.deadline) L.push(`Images needed by: ${niceDate(b.deadline)}`);
+    if (b.usage.length) L.push(`Used for: ${b.usageAll ? 'Everything (' + b.usage.join(', ') + ')' : b.usage.join(', ')}`);
+    if (b.output) L.push(`Background: ${byId(OUTPUT, b.output).long}`);
+    L.push('');
+    L.push(`TOTAL: ${plural(t.total, 'image', 'images')} across ${plural(t.caps, 'cap', 'caps')}`);
+    L.push(`  Shot in camera: ${t.total - t.post}`);
+    L.push(`  Colour changes in post: ${t.post}`);
+    L.push(`  On a pack: ${t.onPack} (pack needs work on ${t.packWork})`);
+    L.push(`  Macro close-ups: ${t.macro}`);
+    let num = 0;
+    grouped().forEach((g) => {
+      const m = metaText(g.cap);
+      const count = g.shots.reduce((n, s) => n + lineImages(s), 0);
+      L.push('');
+      L.push(`${g.cap.toUpperCase()} · ${plural(count, 'image', 'images')} · ${m.sample}${m.urgent ? ' · URGENT' : ''}`);
+      g.shots.forEach((s) => {
+        num++;
+        const n = lineImages(s);
+        L.push(`  ${String(num).padStart(2, '0')}. ${mainText(s)}${n > 1 ? `  [x${n}]` : ''}`);
+        if (s.sent.length) L.push(`      ${s.view === 'group' ? 'In the frame' : 'Colours'}: ${s.sent.join(', ')}`);
+        if (s.post.length) L.push(`      Colour change in post: ${s.post.join(', ')}`);
+        if (s.packWork.length) L.push(`      Pack: ${s.packWork.map((w) => byId(PACKWORK, w).short).join(', ')}`);
+        if (s.feats.length) L.push(`      Must show: ${s.feats.join(', ')}`);
+        else if (s.nofeat) L.push('      Nothing technical, just a nice shot of the cap');
+        if (s.note) L.push(`      Note: ${s.note}`);
+      });
+    });
+    if (b.notes){ L.push(''); L.push(`General notes: ${b.notes}`); }
+    return L.join('\n');
+  }
+
+  // ---------------------------------------------------------------- remembering
+  function getState(){
+    return { v: 1, shots, capMeta, extraSent, postCols, nextId, draft: readDraft(), brief: briefFields() };
+  }
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(getState())); } catch (e) {}
+  }
+  function applyState(d){
+    if (!d || d.v !== 1) return;
+    shots = Array.isArray(d.shots) ? d.shots.filter((s) => s && byId(VIEWS, s.view) && byId(PACKS, s.pack)) : [];
+    capMeta = d.capMeta || {};
+    extraSent = d.extraSent || []; postCols = d.postCols || [];
+    nextId = Math.max(d.nextId || 1, ...shots.map((s) => s.id + 1), 1);
+    const f = d.draft || {};
+    if (f.capSel !== undefined){
+      $('cap').value = f.capSel; $('capOther').value = f.capOther || '';
+      setChecked('view', f.views || []);
+      const oldPack = f.pack && f.pack !== 'cap' ? f.pack : '';
+      setChecked('presence', [f.presence || (oldPack ? 'on' : 'off')]);
+      setChecked('packType', [f.packType || oldPack].filter(Boolean));
+      setChecked('packWork', f.packWork || []);
+      // drafts saved by earlier versions held a single "state" (with "both" as its own value)
+      setChecked('state', Array.isArray(f.states) ? f.states : f.state === 'both' ? ['closed', 'open'] : [f.state || 'closed']);
+      if (f.angle) $('angle').value = f.angle;
+      $('angleAuto').checked = !!f.angleAuto;
+      setChecked('feat', f.feats || []); $('featOther').value = f.featOther || '';
+      $('featNone').checked = !!f.featNone;
+      setChecked('colour', (f.sent || []).filter((c) => COLOURS.includes(c)));
+      $('note').value = f.note || '';
+    }
+    const b = d.brief || {};
+    $('contactName').value = b.name || DEFAULT_CONTACT.name; $('email').value = b.email || DEFAULT_CONTACT.email; $('deadline').value = b.deadline || '';
+    // lists saved before "All of these" existed count as All unless something specific was ticked
+    const all = b.usageAll !== undefined ? !!b.usageAll : !(b.usage || []).length;
+    $('usageAll').checked = all; setChecked('usage', all ? [] : (b.usage || []));
+    setChecked('output', [byId(OUTPUT, b.output) ? b.output : 'both']); $('notes').value = b.notes || '';
+    loadMeta(); renderTags(); renderBuilder(); renderList();
+  }
+
+  // ---------------------------------------------------------------- wiring
+  setChecked('presence', ['off']); setChecked('state', ['closed']); setChecked('colour', ['Red']);
+  loadMeta(); renderBuilder(); renderList();
+
+  $('cap').addEventListener('change', () => {
+    $('cap').classList.remove('invalid');
+    const known = CAPS.find((c) => c.name === $('cap').value);
+    setChecked('packType', known && known.pack ? [known.pack] : []);
+    loadMeta(); renderBuilder(); if ($('cap').value === '__other') $('capOther').focus(); });
+  $('capOther').addEventListener('input', () => { $('capOther').classList.remove('invalid'); if (capMeta[capName()]) loadMeta(); });
+  document.querySelectorAll('input[name="sample"], #urgent').forEach((el) => el.addEventListener('change', () => { syncMeta(); renderList(); }));
+  $('builder').addEventListener('input', () => { renderBuilder(); save(); });
+  $('builder').addEventListener('change', () => { renderBuilder(); save(); });
+  document.querySelector('.contact').addEventListener('input', save);
+  document.querySelector('.contact').addEventListener('change', save);
+
+  $('sentAdd').addEventListener('click', () => addTag('sentInput', extraSent));
+  $('postAdd').addEventListener('click', () => addTag('postInput', postCols));
+  $('sentInput').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); addTag('sentInput', extraSent); } });
+  $('postInput').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); addTag('postInput', postCols); } });
+  $('builder').addEventListener('click', (e) => {
+    const b = e.target.closest('.tag button');
+    if (!b) return;
+    (b.dataset.kind === 'post' ? postCols : extraSent).splice(Number(b.dataset.i), 1);
+    renderTags(); renderBuilder(); save();
+  });
+
+  $('featNone').addEventListener('change', () => { if ($('featNone').checked){ setChecked('feat', []); $('featOther').value = ''; } });
+  document.querySelectorAll('input[name="feat"]').forEach((el) => el.addEventListener('change', () => { if (el.checked) $('featNone').checked = false; }));
+  $('featOther').addEventListener('input', () => { if ($('featOther').value.trim()) $('featNone').checked = false; });
+
+  $('usageAll').addEventListener('change', () => { if ($('usageAll').checked) setChecked('usage', []); });
+  document.querySelectorAll('input[name="usage"]').forEach((el) => el.addEventListener('change', () => { if (el.checked) $('usageAll').checked = false; }));
+
+  $('addBtn').addEventListener('click', addFromBuilder);
+  $('presetBtn').addEventListener('click', tickUsualFive);
+  $('viewTiles').addEventListener('change', () => { $('viewHint').hidden = true; });
+  $('cancelEdit').addEventListener('click', () => { stopEditing(); setChecked('view', []); renderBuilder(); renderList(); });
+
+  $('groups').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'clearcap'){
+      const g = grouped()[Number(b.dataset.g)];
+      if (!g) return;
+      const gone = shots.map((shot, index) => ({ shot, index })).filter((e) => e.shot.cap === g.cap);
+      if (gone.some((e) => e.shot.id === editing)) stopEditing();
+      shots = shots.filter((x) => x.cap !== g.cap);
+      offerUndo(gone, `Cleared ${plural(gone.length, 'shot', 'shots')} for ${g.cap}.`);
+      renderBuilder(); renderList(); save();
+      return;
+    }
+    const id = Number(b.dataset.id), i = shots.findIndex((s) => s.id === id);
+    if (i < 0) return;
+    if (b.dataset.act === 'edit'){ startEditing(id); return; }
+    if (b.dataset.act === 'dup'){
+      const c = JSON.parse(JSON.stringify(shots[i])); c.id = nextId++;
+      shots.splice(i + 1, 0, c);
+    }
+    if (b.dataset.act === 'rm'){
+      if (editing === id) stopEditing();
+      const shot = shots.splice(i, 1)[0];
+      offerUndo([{ shot, index: i }], `Removed ${byId(VIEWS, shot.view).label.toLowerCase()} for ${shot.cap}.`);
+    }
+    renderBuilder(); renderList(); save();
+  });
+
+  // one click removes a shot, so give them a few seconds to take it back
+  let removed = null, undoTimer = null;
+  function offerUndo(entries, message){
+    removed = entries;   // [{ shot, index }] in list order
+    $('undoText').textContent = message;
+    $('undoBar').hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { removed = null; $('undoBar').hidden = true; }, 8000);
+  }
+  $('undoBtn').addEventListener('click', () => {
+    if (!removed) return;
+    removed.forEach((e) => shots.splice(Math.min(e.index, shots.length), 0, e.shot));
+    removed = null; clearTimeout(undoTimer); $('undoBar').hidden = true;
+    renderBuilder(); renderList(); save();
+  });
+
+  let clearArmed = null;
+  $('clearBtn').addEventListener('click', function(){
+    if (!clearArmed){
+      this.textContent = 'Sure? Click again to clear the list';
+      clearArmed = setTimeout(() => { clearArmed = null; this.textContent = 'Start again'; }, 4000);
+      return;
+    }
+    clearTimeout(clearArmed); clearArmed = null; this.textContent = 'Start again';
+    shots = []; capMeta = {}; removed = null; $('undoBar').hidden = true; stopEditing(); loadMeta(); renderBuilder(); renderList(); save();
+  });
+
+  // ---------------------------------------------------------------- sending
+  function showToast(msg, warn){
+    const t = $('toast');
+    t.textContent = msg; t.classList.toggle('warn', !!warn);
+    setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 9000);
+  }
+  function copyViaExecCommand(text){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Promise.resolve(ok ? 'copied' : 'manual');
+    }catch(e){ return Promise.resolve('manual'); }
+  }
+  function copyPlainText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(() => 'copied').catch(() => copyViaExecCommand(text));
+    }
+    return copyViaExecCommand(text);
+  }
+  function revealManualCopyBox(text){
+    let box = $('manualCopyBox');
+    if (!box){
+      box = document.createElement('textarea');
+      box.id = 'manualCopyBox'; box.className = 'manual-copy-box'; box.setAttribute('readonly', '');
+      box.setAttribute('aria-label', 'Your shot list, ready to copy');
+      $('toast').insertAdjacentElement('afterend', box);
+    }
+    box.value = text; box.hidden = false; box.focus(); box.select();
+  }
+  function fallBackToClipboard(text, sendFailed){
+    copyPlainText(text).then((how) => {
+      if (how === 'copied'){
+        showToast(sendFailed
+          ? 'Couldn’t send automatically, so we’ve copied the shot list instead. Paste it (Cmd/Ctrl+V) into an email to husk@huskdesign.com and hit send.'
+          : 'Copied. Paste it (Cmd/Ctrl+V) into an email to husk@huskdesign.com, or wherever you need it.');
+      } else {
+        showToast('Couldn’t copy automatically on this device, so the shot list is below for you to select and copy by hand.', true);
+        revealManualCopyBox(text);
+      }
+    });
+  }
+
+  // Web3Forms email delivery, same set-up as Kernel. The access key is meant to be
+  // public: it can only ever deliver to husk@huskdesign.com. If a send fails for any
+  // reason the write-up is copied to the clipboard instead, so nothing is lost.
+  const WEB3FORMS_ACCESS_KEY = 'c0c5b39b-5622-4263-abe9-f7bbbc9429cc';
+  async function sendToWeb3Forms(payload){
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+    return json;
+  }
+
+  function needShots(){
+    if (shots.length) return true;
+    showToast('The list is empty. Add at least one shot first.', true);
+    $('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return false;
+  }
+  ['contactName', 'email'].forEach((id) => $(id).addEventListener('input', (e) => e.target.classList.remove('invalid')));
+
+  // ---------------------------------------------------------------- spreadsheet
+  // One row per finished image, so the row count is the image count and it can double as a tick list.
+  function sheetRows(){
+    const head = ['No.', 'List line', 'Cap', 'Samples', 'Urgent', 'Camera angle', 'On or off the pack', 'Open or closed', 'Opening angle', 'Colour', 'Colour source', 'Pack work', 'Must show', 'Notes'];
+    const rows = [head];
+    let line = 0, img = 0;
+    grouped().forEach((g) => {
+      const m = metaText(g.cap);
+      g.shots.forEach((s) => {
+        line++;
+        const pack = byId(PACKS, s.pack).short, packText = pack.charAt(0).toUpperCase() + pack.slice(1);
+        const state = { closed: 'Closed', open: 'Open', tamper: 'Tamper evidence shown', parts: 'Parts separated' }[s.state];
+        const angle = s.state !== 'open' ? '' : (s.angle === null ? 'Husk to choose' : s.angle);
+        const must = s.feats.length ? s.feats.join(', ') : (s.nofeat ? 'Nothing technical, just a nice shot' : '');
+        const common = (colour, source) => [++img, line, g.cap, m.sample, m.urgent ? 'Yes' : '', byId(VIEWS, s.view).label, packText, state, angle, colour, source,
+          s.packWork.map((w) => byId(PACKWORK, w).short).join(', '), must, s.note || ''];
+        if (s.view === 'group'){
+          rows.push(common([...s.sent, ...s.post].join(', '), s.post.length ? 'Includes a colour change in post' : 'Shot in camera'));
+        } else {
+          s.sent.forEach((c) => rows.push(common(c, 'Shot in camera')));
+          s.post.forEach((c) => rows.push(common(c, 'Colour change in post')));
+        }
+      });
+    });
+    return rows;
+  }
+  function summaryRows(){
+    const b = briefFields(), t = totals();
+    const rows = [
+      ['UNITED CAPS product photoshoot: shot list'],
+      ['Put together with Husk Design', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })],
+      [],
+      ['From', b.name], ['Email', b.email],
+      ['Images needed by', b.deadline ? niceDate(b.deadline) : ''],
+      ['Used for', b.usageAll ? 'Everything: ' + b.usage.join(', ') : b.usage.join(', ')],
+      ['Background', b.output ? byId(OUTPUT, b.output).long : ''],
+      [],
+      ['Total images', t.total], ['Shot in camera', t.total - t.post], ['Colour changes in post', t.post],
+      ['On a pack', t.onPack], ['of which the pack needs work', t.packWork], ['Macro close-ups', t.macro],
+      [],
+      ['Cap', 'Images', 'Samples', 'Urgent'],
+    ];
+    grouped().forEach((g) => {
+      const m = metaText(g.cap);
+      rows.push([g.cap, g.shots.reduce((n, s) => n + lineImages(s), 0), m.sample, m.urgent ? 'Yes' : '']);
+    });
+    if (b.notes) rows.push([], ['General notes', b.notes]);
+    return rows;
+  }
+  let xlsxLoading = null;
+  function loadXLSX(){
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (!xlsxLoading) xlsxLoading = new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = 'xlsx.mini.min.js';
+      el.onload = () => (window.XLSX ? resolve(window.XLSX) : reject(new Error('no XLSX')));
+      el.onerror = () => { xlsxLoading = null; reject(new Error('could not load')); };
+      document.head.appendChild(el);
+    });
+    return xlsxLoading;
+  }
+  function buildWorkbook(XLSX){
+    const wb = XLSX.utils.book_new();
+    const list = sheetRows();
+    const ws = XLSX.utils.aoa_to_sheet(list);
+    ws['!cols'] = [5, 8, 20, 16, 8, 18, 18, 22, 14, 22, 24, 36, 30, 50].map((wch) => ({ wch }));
+    ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: list.length - 1, c: list[0].length - 1 } }) };
+    XLSX.utils.book_append_sheet(wb, ws, 'Shot list');
+    const sum = XLSX.utils.aoa_to_sheet(summaryRows());
+    sum['!cols'] = [{ wch: 30 }, { wch: 60 }, { wch: 18 }, { wch: 10 }];
+    XLSX.utils.book_append_sheet(wb, sum, 'Summary');
+    return new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  // Inside Claude a page can only save a file through the downloads capability; anywhere else a normal download works.
+  const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  const downloadsReady = inClaude ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+  function copyTableInstead(){
+    const tsv = sheetRows().map((r) => r.map((c) => String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+    copyPlainText(tsv).then((how) => {
+      if (how === 'copied') showToast('Couldn’t download a file here, so we’ve copied the table instead. Paste it (Cmd/Ctrl+V) into Excel or any spreadsheet.');
+      else { showToast('Couldn’t download a file here, so the shot list is below for you to select and copy by hand.', true); revealManualCopyBox(buildSummary()); }
+    });
+  }
+  async function downloadSpreadsheet(){
+    if (!needShots()) return;
+    const btn = $('xlsxBtn');
+    btn.disabled = true;
+    try {
+      const blob = buildWorkbook(await loadXLSX());
+      const filename = `UNITED CAPS shot list ${new Date().toISOString().slice(0, 10)}.xlsx`;
+      if (inClaude){
+        const dl = await Promise.race([downloadsReady, new Promise((r) => setTimeout(() => r(null), 4000))]);
+        if (!dl){ copyTableInstead(); return; }
+        try { await dl.save({ filename, data: blob }); showToast('Saved. It has one row per image, plus a summary sheet.'); }
+        catch (err) {
+          if (err && err.code === 'declined') showToast('No problem, nothing was downloaded.');
+          else if (err && err.code === 'rate_limited') showToast('A save is already waiting for an answer. Give it a moment and try again.', true);
+          else copyTableInstead();
+        }
+        return;
+      }
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      showToast('Downloaded. Check your downloads folder. It has one row per image, plus a summary sheet.');
+    } catch (e) {
+      copyTableInstead();
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  $('xlsxBtn').addEventListener('click', downloadSpreadsheet);
+
+  $('submitBtn').addEventListener('click', function(){
+    const btn = this;
+    if (!needShots()) return;
+    const nameEl = $('contactName'), emailEl = $('email');
+    const missing = [];
+    if (!nameEl.value.trim()) missing.push(nameEl);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) missing.push(emailEl);
+    [nameEl, emailEl].forEach((el) => el.classList.toggle('invalid', missing.includes(el)));
+    if (missing.length){
+      missing[0].focus();
+      showToast(missing[0] === nameEl ? 'Just need your name and email first, so we know who to send the quote to.' : 'That email doesn’t look quite right. Mind checking it?', true);
+      return;
+    }
+    if ($('botcheck').checked){ btn.textContent = 'Thank you!'; btn.classList.add('sent'); btn.disabled = true; return; }
+
+    const text = buildSummary(), t = totals();
+    const originalLabel = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    sendToWeb3Forms({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `UNITED CAPS shot list: ${plural(t.total, 'image', 'images')}, ${plural(t.caps, 'cap', 'caps')}`,
+      from_name: nameEl.value.trim(), replyto: emailEl.value.trim(),
+      contact_name: nameEl.value.trim(), contact_email: emailEl.value.trim(),
+      total_images: t.total, message: text,
+    }).then(() => {
+      showToast('Sent. Thanks! We’ll come back to you with a quote.');
+      btn.textContent = 'Thank you!'; btn.classList.add('sent');
+      const unlock = () => {
+        document.removeEventListener('input', unlock, true); document.removeEventListener('click', unlockOnList, true);
+        btn.disabled = false; btn.classList.remove('sent'); btn.textContent = originalLabel;
+      };
+      const unlockOnList = (e) => { if (e.target.closest('#addBtn, #presetBtn, #groups button, #clearBtn')) unlock(); };
+      document.addEventListener('input', unlock, true); document.addEventListener('click', unlockOnList, true);
+    }).catch(() => {
+      btn.disabled = false; btn.textContent = originalLabel;
+      fallBackToClipboard(text, true);
+    });
+  });
+
+  // ---------------------------------------------------------------- restore on load
+  function loadLocal(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => getState());
+  applyState(hot && hot.data && hot.data.v === 1 ? hot.data : loadLocal());
+  if (hot && hot.ready) hot.ready((d) => { if (d && d.v === 1) applyState(d); });
+</script>
+</body>
+</html>
