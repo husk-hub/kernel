@@ -130,6 +130,8 @@
   .bookcard-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:20px; }
   .bookcard-num{ font-size:0.72rem; font-weight:700; letter-spacing:0.05em; color:var(--accent); display:block; margin-bottom:4px; }
   .bookcard h2{ font-size:1.5rem; line-height:1.15; }
+  .bookcard-contact{ margin:6px 0 0; font-size:0.84rem; color:var(--text-muted); overflow-wrap:anywhere; }
+  .bookcard-contact b{ color:var(--text); font-weight:600; }
   .pill{ flex:none; display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; font-weight:700; letter-spacing:0.03em; padding:5px 12px; border-radius:999px; border:1px solid #F04F42; background:#F04F42; color:#F4ECDD; white-space:nowrap; }
   .pill.done{ border:1px solid var(--tone); background:var(--tone); color:var(--on-tone); }
   .pill.done::before{ content:""; width:10px; height:6px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg) translateY(-2px); }
@@ -170,7 +172,7 @@
 
         <article class="bookcard es" aria-labelledby="esTitle">
           <div class="bookcard-head">
-            <div><span class="bookcard-num">Book A</span><h2 id="esTitle">Elementary</h2></div>
+            <div><span class="bookcard-num">Book A</span><h2 id="esTitle">Elementary</h2><p class="bookcard-contact">Contact: <b>Paul Corfield</b>, pcorfield@aisb.hu</p></div>
             <span class="pill" id="esPill">To fill in</span>
           </div>
           <div class="fields">
@@ -222,7 +224,7 @@
 
         <article class="bookcard hs" aria-labelledby="hsTitle">
           <div class="bookcard-head">
-            <div><span class="bookcard-num">Book B</span><h2 id="hsTitle">High School</h2></div>
+            <div><span class="bookcard-num">Book B</span><h2 id="hsTitle">High School</h2><p class="bookcard-contact">Contact: <b>Doug Rudnicki</b>, drudnicki@aisb.hu</p></div>
             <span class="pill" id="hsPill">To fill in</span>
           </div>
           <div class="fields">
@@ -305,8 +307,8 @@
       </ol>
       <p class="hint">Working days are Monday to Friday. Whit Monday, 17 May 2027, is not counted.</p>
       <div class="early">
-        <p><strong>Send pages early.</strong> The first date is the last day for files, not the day to start. Drop finished pages into the Uploads folder of your Dropbox folder, <b>AISB ES 2027</b> or <b>AISB HS 2027</b>, whenever they're ready. We check them as they arrive, so most errors are fixed well before the hard deadlines.</p>
-        <p class="hint">Julian will send you access to your folder.</p>
+        <p><strong>Send pages early.</strong> The first date is the last day for files, not the day to start. Drop finished pages into the Uploads folder of your Dropbox folder whenever they're ready: <b>AISB ES 2027</b> for Elementary (Paul), <b>AISB HS 2027</b> for High School (Doug). We check them as they arrive, so most errors are fixed well before the hard deadlines.</p>
+        <p class="hint">Your folder is shared with you in Dropbox. If you can't see it, email husk@huskdesign.com.</p>
       </div>
     </div>
   </section>
@@ -436,8 +438,8 @@
   const CHECK_DAYS = 5;        // checking and error elimination, working days before approval
   const HOLIDAYS = new Set(['2027-05-17']); // Whit Monday
   const BOOKS = {
-    es: { name: 'Elementary',  min: 120, max: 136, copiesMin: 400, copiesMax: 600 },
-    hs: { name: 'High School', min: 128, max: 144, copiesMin: 500, copiesMax: 700 },
+    es: { name: 'Elementary',  min: 120, max: 136, copiesMin: 400, copiesMax: 600, contact: 'Paul Corfield', email: 'pcorfield@aisb.hu', folder: 'AISB ES 2027' },
+    hs: { name: 'High School', min: 128, max: 144, copiesMin: 500, copiesMax: 700, contact: 'Doug Rudnicki', email: 'drudnicki@aisb.hu', folder: 'AISB HS 2027' },
   };
 
   // ---------------------------------------------------------------- dates (all in UTC so no timezone can shift a day)
@@ -589,7 +591,7 @@
     lines.push('Filled in: ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), '');
     Object.keys(BOOKS).forEach((k) => {
       const b = BOOKS[k], pages = $(k + 'Pages').value, copies = copiesOf(k);
-      lines.push(b.name.toUpperCase());
+      lines.push(b.name.toUpperCase() + ' (contact: ' + b.contact + ', ' + b.email + ')');
       lines.push('Inside pages: ' + (pages ? pages + ' (plus 4 lining pages and 4 cover pages)' : 'not chosen'));
       let c = copies === null ? 'not given' : String(copies);
       if (copies !== null && (copies < b.copiesMin || copies > b.copiesMax)) c += ' (outside the contract range of ' + b.copiesMin + ' to ' + b.copiesMax + ')';
@@ -786,6 +788,7 @@
       fill(SURF); stroke(RULE); doc.rect(x, cardY, cardW, cardH, 'FD');
       fill(PINE); doc.rect(x, cardY, cardW, 1.3, 'F');
       label('Book ' + 'AB'.charAt(i), x + 7, cardY + 9.5, RED);
+      sans(7.5); ink(MUTED); doc.text('Contact: ' + b.contact, x + cardW - 7, cardY + 9.5, { align: 'right' });
       serif(17); ink(INK); doc.text(b.name, x + 7, cardY + 17.5);
       const bw = 66, sc = bw / 350;
       drawBook(x + (cardW - bw) / 2, cardY + 21, sc, pages || '?');
