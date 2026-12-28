@@ -34,7 +34,7 @@
     --border:#F4ECDE26; --border-strong:#F4ECDE4a; --track-bg:#F4ECDE1c; }
   *{ box-sizing:border-box; }
   body{ background:var(--bg); color:var(--text); font-family:'Archivo',ui-sans-serif,system-ui,sans-serif; margin:0;
-    padding-inline:max(20px, calc((100% - 1040px) / 2)); padding-block:56px 80px; line-height:1.5; }
+    padding-inline:max(20px, calc((100% - 1040px) / 2)); padding-block:36px 80px; line-height:1.5; }
   h1,h2,h3{ font-family:'Fraunces',Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em; text-wrap:balance; margin:0; }
   a{ color:inherit; }
   ::selection{ background:var(--highlight); color:#23201B; }
@@ -45,27 +45,32 @@
 <body>
 
 <style>
-  .page-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:52px; }
-  header.intro{ max-width:720px; flex:1 1 auto; min-width:0; }
+  .brandbar{ display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:44px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+  .client-logo{ height:60px; width:auto; flex:none; display:block; }
+  .page-logo{ height:24px; width:auto; flex:none; display:block; opacity:0.95; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .client-logo{ filter:invert(1); } }
+  :root[data-theme="dark"] .client-logo{ filter:invert(1); }
+  header.intro{ max-width:720px; margin-bottom:52px; }
   header.intro .eyebrow{ font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
   header.intro h1{ font-size:clamp(1.9rem, 4vw, 2.7rem); line-height:1.12; margin-bottom:18px; }
   header.intro p{ font-size:1.05rem; color:var(--text-muted); max-width:62ch; margin:0 0 10px; }
   header.intro p strong{ color:var(--text); font-weight:600; }
-  .page-logo{ height:24px; width:auto; flex:none; margin-top:6px; opacity:0.95; }
   @media (max-width:640px){
-    .page-head{ flex-direction:column-reverse; gap:16px; }
-    .page-logo{ height:18px; margin-top:0; align-self:flex-end; }
+    .brandbar{ margin-bottom:32px; padding-bottom:18px; }
+    .client-logo{ height:46px; }
+    .page-logo{ height:17px; }
   }
 </style>
-<div class="page-head">
-  <header class="intro">
+<div class="brandbar">
+  <img src="aisb-logo.svg" alt="AISB, American International School of Budapest" class="client-logo">
+  <img src="logo.png" alt="Husk Design" class="page-logo">
+</div>
+<header class="intro">
     <p class="eyebrow">Husk Design &middot; Yearbook 2026/27 &middot; AISB</p>
     <h1>Two yearbooks, one delivery date.</h1>
     <p>Tell us the page count and the number of copies for each book, then pick the day you need them at school. This page works back from that day to your deadlines. <strong>The Elementary and High School books are printed together, so they share one delivery date.</strong></p>
     <p>It takes about two minutes. When both books and the date are filled in, send it to Husk at the bottom.</p>
-  </header>
-  <img src="logo.png" alt="Husk Design" class="page-logo">
-</div>
+</header>
 
 <style>
   .steps{ display:flex; flex-direction:column; gap:52px; }
@@ -101,6 +106,11 @@
   .tl-date{ display:block; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.28rem; line-height:1.2; margin:6px 0 6px; font-variant-numeric:tabular-nums; }
   .tl-date.is-empty{ color:var(--text-muted); font-weight:400; font-style:italic; font-size:1.05rem; }
   .tl-sub{ display:block; font-size:0.84rem; color:var(--text-muted); line-height:1.4; }
+  .early{ margin-top:22px; padding:16px 18px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px; max-width:720px; }
+  .early p{ margin:0; font-size:0.95rem; }
+  .early p strong{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.05rem; }
+  .early b{ font-weight:600; white-space:nowrap; }
+  .early .hint{ margin-top:8px; font-size:0.8rem; }
   .tl-gap{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 12px; font-size:0.76rem; color:var(--text-muted); line-height:1.3; min-width:118px; }
   .tl-gap b{ display:block; color:var(--text); font-size:0.84rem; }
   .tl-gap::after{ content:""; display:block; width:100%; height:1px; margin-top:10px; background:var(--border-strong); }
@@ -276,11 +286,11 @@
 
       <ol class="tl" aria-label="Your deadlines">
         <li class="tl-stop is-you">
-          <span class="tl-k">1. Files to Husk</span>
+          <span class="tl-k">1. Last day for files to Husk</span>
           <span class="tl-date is-empty" id="dHusk">Set by your delivery date</span>
-          <span class="tl-sub">Every page and both covers reach Husk for checking and error elimination.</span>
+          <span class="tl-sub">Every page and both covers with Husk by this day. Earlier is better: send pages by Dropbox as they're finished.</span>
         </li>
-        <li class="tl-gap" aria-hidden="true"><span><b>5 working days</b> checks and fixes</span></li>
+        <li class="tl-gap" aria-hidden="true"><span><b>5 working days</b> final checks and fixes</span></li>
         <li class="tl-stop is-you">
           <span class="tl-k">2. Approval and print submission</span>
           <span class="tl-date is-empty" id="dApprove">Set by your delivery date</span>
@@ -294,6 +304,10 @@
         </li>
       </ol>
       <p class="hint">Working days are Monday to Friday. Whit Monday, 17 May 2027, is not counted.</p>
+      <div class="early">
+        <p><strong>Send pages early.</strong> The first date is the last day for files, not the day to start. Drop finished pages into the Uploads folder of your Dropbox folder, <b>AISB ES 2027</b> or <b>AISB HS 2027</b>, whenever they're ready. We check them as they arrive, so most errors are fixed well before the hard deadlines.</p>
+        <p class="hint">Julian will send you access to your folder.</p>
+      </div>
     </div>
   </section>
 
@@ -333,12 +347,13 @@
         <div class="spec">
           <h3>The files you send</h3>
           <dl>
-            <div class="row"><dt>Pages</dt><dd>One PDF per page. No spreads.</dd></div>
+            <div class="row"><dt>Send to</dt><dd>Dropbox, as early as you like</dd></div>
+            <div class="row"><dt>Pages</dt><dd>PDF output as pages not spreads</dd></div>
             <div class="row"><dt>Bleed</dt><dd>3 mm minimum on every page</dd></div>
             <div class="row"><dt>Pictures</dt><dd>256 to 300 dpi at the size they're used</dd></div>
             <div class="row"><dt>Cover</dt><dd>Built on the cover template from Husk</dd></div>
             <div class="row"><dt>Export</dt><dd>With the AISB PDF preset from Husk</dd></div>
-            <div class="row"><dt>Proof</dt><dd>A soft proof (PDF) comes back to you for sign-off</dd></div>
+            <div class="row"><dt>Proof</dt><dd>Soft proof (PDF) comes back for sign-off</dd></div>
           </dl>
         </div>
       </div>
@@ -380,14 +395,15 @@
       <dl class="summary" id="summary" aria-live="polite">
         <div class="sum-row"><dt>Elementary</dt><dd id="sumEs" class="todo">Pages and copies to fill in</dd></div>
         <div class="sum-row"><dt>High School</dt><dd id="sumHs" class="todo">Pages and copies to fill in</dd></div>
+        <div class="sum-row"><dt>Total books</dt><dd id="sumTotal" class="todo">Needs the copies for both books</dd></div>
         <div class="sum-row"><dt>Books at AISB</dt><dd id="sumDate" class="todo">Not chosen yet</dd></div>
         <div class="sum-row"><dt>Your deadlines</dt><dd id="sumDeadlines" class="todo">Set by the delivery date</dd></div>
         <div class="sum-row"><dt>Paper and finish</dt><dd id="sumEco">Sustainable option</dd></div>
       </dl>
 
       <div class="field-grid">
-        <div><label class="fl" for="contactName">Your name</label><input type="text" id="contactName" placeholder="e.g. George Bailey" autocomplete="name"></div>
-        <div><label class="fl" for="email">Email</label><input type="email" id="email" placeholder="you@aisb.hu" autocomplete="email"></div>
+        <div><label class="fl" for="contactName">Your name</label><input type="text" id="contactName" value="Kinga Gagyi" placeholder="e.g. George Bailey" autocomplete="name"></div>
+        <div><label class="fl" for="email">Email</label><input type="email" id="email" value="kingagagyi@aisb.hu" placeholder="you@aisb.hu" autocomplete="email"></div>
       </div>
       <div class="notes-wrap">
         <label class="fl" for="notes">Anything else we should know?</label>
@@ -469,6 +485,10 @@
     const n = parseInt(raw, 10);
     return n > 0 ? n : null;
   }
+  function totalCopies(){
+    const counts = Object.keys(BOOKS).map(copiesOf);
+    return counts.every((n) => n !== null) ? counts.reduce((a, b) => a + b, 0) : null;
+  }
   function getState(){
     return { v: 1, date: $('delivery').value, eco: $('eco').checked,
       hs: { pages: $('hsPages').value, copies: $('hsCopies').value },
@@ -481,7 +501,9 @@
     setSel($('delivery'), s.date);
     $('eco').checked = s.eco !== false;
     ['hs', 'es'].forEach((k) => { if (s[k]){ setSel($(k + 'Pages'), s[k].pages); $(k + 'Copies').value = s[k].copies || ''; } });
-    $('contactName').value = s.name || ''; $('email').value = s.email || ''; $('notes').value = s.notes || '';
+    if (s.name) $('contactName').value = s.name;
+    if (s.email) $('email').value = s.email;
+    $('notes').value = s.notes || '';
     render();
   }
   function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(getState())); } catch (e) { /* fine without it */ } }
@@ -509,7 +531,7 @@
     const dl = $('sumDeadlines');
     dl.textContent = ''; dl.classList.toggle('todo', !d);
     if (d){
-      dl.append('Files to Husk by ' + nice(d.husk));
+      dl.append('Files to Husk by ' + nice(d.husk) + ' at the latest');
       const s = document.createElement('small'); s.textContent = 'Approval and print submission by ' + nice(d.approve); dl.append(s);
     } else dl.textContent = 'Set by the delivery date';
 
@@ -532,6 +554,15 @@
       else if (copies !== null) setText(sum, copies.toLocaleString('en-GB') + ' copies, pages to fill in', true);
       else setText(sum, 'Pages and copies to fill in', true);
     });
+
+    const total = totalCopies(), tot = $('sumTotal');
+    tot.textContent = ''; tot.classList.toggle('todo', total === null);
+    if (total !== null){
+      tot.append(total.toLocaleString('en-GB') + ' books');
+      const s = document.createElement('small');
+      s.textContent = Object.keys(BOOKS).map((k) => copiesOf(k).toLocaleString('en-GB') + ' ' + BOOKS[k].name).join(' + ');
+      tot.append(s);
+    } else tot.textContent = 'Needs the copies for both books';
 
     const eco = $('eco').checked;
     $('specPaper').textContent = eco ? '135 gsm coated, FSC certified' : '135 gsm coated';
@@ -564,11 +595,12 @@
       if (copies !== null && (copies < b.copiesMin || copies > b.copiesMax)) c += ' (outside the contract range of ' + b.copiesMin + ' to ' + b.copiesMax + ')';
       lines.push('Copies: ' + c, '');
     });
+    if (totalCopies() !== null) lines.push('TOTAL BOOKS TO PRODUCE: ' + totalCopies(), '');
     lines.push('DELIVERY (both books together)');
     lines.push('Books at AISB by: ' + (d ? nice(d.deliver) : 'not chosen'));
     if (d){
       lines.push('Approval and print submission by: ' + nice(d.approve) + ' (' + PRODUCTION_DAYS + ' working days before delivery)');
-      lines.push('Files to Husk by: ' + nice(d.husk) + ' (' + CHECK_DAYS + ' working days before approval)');
+      lines.push('Last day for files to Husk: ' + nice(d.husk) + ' (' + CHECK_DAYS + ' working days before approval; earlier is welcome, by Dropbox)');
     }
     lines.push('', 'PAPER AND FINISH');
     lines.push(eco ? 'Sustainable option: yes (FSC certified paper, bio foil cover finish, matt)' : 'Sustainable option: no (standard paper and foil)');
@@ -767,12 +799,17 @@
       doc.text((out ? 'outside the contract\u2019s ' : 'contract covers ') + b.copiesMin + ' to ' + b.copiesMax, c2, ry + 14);
     });
 
+    if (totalCopies() !== null){
+      sans(9.5, true); ink(INK);
+      doc.text(totalCopies().toLocaleString('en-GB') + ' books to produce in total', W - M, 59, { align: 'right' });
+    }
+
     // 02 the schedule
     heading('02', 'Delivery schedule', 149);
     const d = deadlines($('delivery').value);
     const gap = 10, bw3 = (CW - 2 * gap) / 3, by = 153.5, bh = 37;
     [
-      { k: '1. Files to Husk', iso: d && d.husk, sub: 'Every page and both covers reach Husk for checking and error elimination.', c: RED },
+      { k: '1. Last day for files', iso: d && d.husk, sub: 'The last day for pages and covers. Send earlier through Dropbox as pages are finished.', c: RED },
       { k: '2. Approval and print', iso: d && d.approve, sub: '5 working days later. The soft proof is signed off and the files go to the printer.', c: RED },
       { k: '3. Books at AISB', iso: d && d.deliver, sub: '12 working days later. Both books delivered together to Nagykov\u00e1csi \u00fat 12.', c: PINE },
     ].forEach((st, i) => {
@@ -805,11 +842,11 @@
     // notes, kept to three lines so the page stays a page
     const notes = $('notes').value.trim().replace(/\s+/g, ' ');
     if (notes){
-      label('Notes', M, 261.5);
+      label('Notes', M, 263.5);
       sans(8.5); ink(INK);
       let lines = doc.splitTextToSize(notes, CW);
       if (lines.length > 3){ lines = lines.slice(0, 3); lines[2] = lines[2].replace(/.{0,3}$/, '...'); }
-      doc.text(lines, M, 266.5, { lineHeightFactor: 1.4 });
+      doc.text(lines, M, 268.3, { lineHeightFactor: 1.4 });
     }
 
     stroke(RULE); doc.line(M, 281, W - M, 281);
