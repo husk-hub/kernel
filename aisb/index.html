@@ -296,7 +296,7 @@
           <span class="tl-date is-empty" id="dApprove">Set by your delivery date</span>
           <span class="tl-sub">You sign off the soft proof and the files go to the printer. No changes after this.</span>
         </li>
-        <li class="tl-gap" aria-hidden="true"><span><b>12 working days</b> printing and binding</span></li>
+        <li class="tl-gap" aria-hidden="true"><span><b>15 working days</b> printing and binding</span></li>
         <li class="tl-stop is-final">
           <span class="tl-k">3. Books at AISB</span>
           <span class="tl-date is-empty" id="dDeliver">Choose a day above</span>
@@ -432,7 +432,7 @@
   const STORE_KEY = 'husk-aisb-yearbook-2027-v1';
 
   // ---------------------------------------------------------------- the job
-  const PRODUCTION_DAYS = 12;  // printing and binding, working days before delivery
+  const PRODUCTION_DAYS = 15;  // printing and binding, working days before delivery
   const CHECK_DAYS = 5;        // checking and error elimination, working days before approval
   const HOLIDAYS = new Set(['2027-05-17']); // Whit Monday
   const BOOKS = {
@@ -811,7 +811,7 @@
     [
       { k: '1. Last day for files', iso: d && d.husk, sub: 'The last day for pages and covers. Send earlier through Dropbox as pages are finished.', c: RED },
       { k: '2. Approval and print', iso: d && d.approve, sub: '5 working days later. The soft proof is signed off and the files go to the printer.', c: RED },
-      { k: '3. Books at AISB', iso: d && d.deliver, sub: '12 working days later. Both books delivered together to Nagykov\u00e1csi \u00fat 12.', c: PINE },
+      { k: '3. Books at AISB', iso: d && d.deliver, sub: '15 working days later. Both books delivered together to Nagykov\u00e1csi \u00fat 12.', c: PINE },
     ].forEach((st, i) => {
       const x = M + i * (bw3 + gap);
       fill(SURF); stroke(RULE); doc.rect(x, by, bw3, bh, 'FD');
